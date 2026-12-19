@@ -39,7 +39,7 @@ The scripts were written in **R**. Major packages used include:
 
 Some packages are distributed through Bioconductor or their respective development repositories rather than CRAN. Install compatible package versions for your R environment before execution. **A lockfile and a validated, one-command installation environment are not supplied.** Recording the installed package versions with `sessionInfo()` is recommended when reproducing results.
 
-
+The package versions identified in the analysis environment are documented in [Software environment and package versions](SOFTWARE_ENVIRONMENT.md).
 
 ## Citation
 
