@@ -37,9 +37,28 @@ The scripts were written in **R**. Major packages used include:
 - **Single-nucleus analyses:** `Seurat`, `SeuratWrappers`, `Matrix`, `data.table`, `tidyverse`, `DoubletFinder`, `dbscan`, `ggdist`, `patchwork`, `miloR`, `SingleCellExperiment`, `monocle3`, `statmod`, `MASS`, and `scales`.
 - **Bulk analyses:** `DESeq2`, `limma`, `dynamicTreeCut`, `clusterProfiler`, `org.Hs.eg.db`, `dplyr`, `tibble`, and `ggplot2`.
 
-Some packages are distributed through Bioconductor or their respective development repositories rather than CRAN. Install compatible package versions for your R environment before execution. **A lockfile and a validated, one-command installation environment are not supplied.** Recording the installed package versions with `sessionInfo()` is recommended when reproducing results.
+### Reproducing the R environment
 
-The package versions identified in the analysis environment are documented in [Software environment and package versions](SOFTWARE_ENVIRONMENT.md).
+The R package environment was recorded using R 4.5.2,
+Bioconductor 3.22, and renv 1.3.1.
+
+The `renv.lock` file contains package versions and
+installation sources, including pinned GitHub revisions.
+
+To restore the package environment, open R in the
+repository root and run:
+
+```r
+renv::restore()
+```
+
+Additional details are available in
+[Software environment and package versions](SOFTWARE_ENVIRONMENT.md).
+
+The underlying ROSMAP data are subject to controlled-access
+requirements and are not included in this repository.
+Users must adapt the input/output paths in the scripts
+to their local data directories.
 
 ## Citation
 
