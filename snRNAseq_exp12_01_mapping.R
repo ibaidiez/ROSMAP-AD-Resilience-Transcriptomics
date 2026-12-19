@@ -1,7 +1,8 @@
 
 #0. clear workspace and Set working directory
 rm(list = ls())
-setwd('/Users/ibaidiez/Desktop/projects/ROSMAP/analysis/NatComm')
+project_dir <- Sys.getenv("ROSMAP_ROOT", unset = getwd())
+setwd(project_dir)
 
 
 
