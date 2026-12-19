@@ -1,0 +1,15 @@
+# Exclude everything except files required by Docker
+*
+
+!Dockerfile
+!.dockerignore
+!renv.lock
+!.Rprofile
+
+!renv/
+!renv/activate.R
+!renv/settings.json
+
+!README.md
+!snRNAseq_exp12_*.R
+!RNAseq_bulk_*.R
