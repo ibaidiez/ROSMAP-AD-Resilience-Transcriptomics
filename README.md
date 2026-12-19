@@ -37,28 +37,56 @@ The scripts were written in **R**. Major packages used include:
 - **Single-nucleus analyses:** `Seurat`, `SeuratWrappers`, `Matrix`, `data.table`, `tidyverse`, `DoubletFinder`, `dbscan`, `ggdist`, `patchwork`, `miloR`, `SingleCellExperiment`, `monocle3`, `statmod`, `MASS`, and `scales`.
 - **Bulk analyses:** `DESeq2`, `limma`, `dynamicTreeCut`, `clusterProfiler`, `org.Hs.eg.db`, `dplyr`, `tibble`, and `ggplot2`.
 
-### Reproducing the R environment
+## Reproducible computational environment
 
-The R package environment was recorded using R 4.5.2,
-Bioconductor 3.22, and renv 1.3.1.
+The computational environment is documented using `renv`
+and Docker.
 
-The `renv.lock` file contains package versions and
-installation sources, including pinned GitHub revisions.
+- R version: 4.5.2
+- Bioconductor version: 3.22
+- R packages recorded in `renv.lock`: 336
 
-To restore the package environment, open R in the
-repository root and run:
+### Reproduce the environment using Docker
 
-```r
-renv::restore()
+Install Docker and clone this repository. From the
+repository root, run:
+
+```bash
+docker build -t rosmap-ad-resilience:1.0 .
 ```
 
-Additional details are available in
-[Software environment and package versions](SOFTWARE_ENVIRONMENT.md).
+To start an interactive R session:
 
-The underlying ROSMAP data are subject to controlled-access
-requirements and are not included in this repository.
-Users must adapt the input/output paths in the scripts
-to their local data directories.
+```bash
+docker run --rm -it rosmap-ad-resilience:1.0
+```
+
+The Docker image contains the R analysis scripts and
+the software environment specified by `renv.lock`.
+
+The Docker build was tested on Linux ARM64. All 336
+locked package versions were verified, with no missing
+packages or version mismatches. The principal analysis
+packages were successfully loaded.
+
+A repository-source metadata difference remains for
+some Bioconductor packages: the lockfile records
+R-universe, whereas the Linux installation identifies
+Bioconductor 3.22.
+
+### Data availability and reproducibility limitations
+
+The repository does not contain controlled-access ROSMAP
+participant-level data.
+
+The Docker image provides the software environment and
+analysis scripts, but it does not reproduce the results
+automatically. Authorized ROSMAP data access and
+configuration of the required input paths are necessary
+to execute the analyses.
+
+The complete analytical workflows have not been
+independently rerun inside Docker.
 
 ## Citation
 
